@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Free Internet 😎</title>
+
+<style>
+*{
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body{
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  color: white;
+  padding-top: 70px;
+}
+
+/* ===== NAVBAR ===== */
+.navbar{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  z-index: 999;
+}
+
+.logo{
+  font-size: 20px;
+  font-weight: bold;
+  color: #00fff0;
+}
+
+.nav-buttons button{
+  margin-left: 10px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #00fff0;
+  color: black;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.nav-buttons button:hover{
+  background: #00ccbe;
+  transform: scale(1.05);
+}
+
+/* ===== MAIN BOX ===== */
+.container{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: calc(100vh - 70px);
+}
+
+.box{
+  background: rgba(0,0,0,0.6);
+  padding: 30px;
+  border-radius: 15px;
+  width: 320px;
+  text-align: center;
+  box-shadow: 0 0 25px rgba(0,255,255,0.3);
+}
+
+.box h1{
+  color: #00fff0;
+  margin-bottom: 20px;
+}
+
+/* ===== PROGRESS BAR ===== */
+.progress-container{
+  width: 100%;
+  height: 12px;
+  background: #333;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.progress-bar{
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg,#00fff0,#00ff88);
+}
+
+/* ===== INPUT ===== */
+input{
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  text-align: center;
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+
+button.main{
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: #00fff0;
+  color: black;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.msg{
+  display: none;
+  margin-top: 15px;
+  color: #ffdd57;
+}
+
+.safe{
+  margin-top: 10px;
+  font-size: 11px;
+  opacity: 0.7;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo">FREE INTERNET</div>
+  <div class="nav-buttons">
+    <button onclick="contact()">Contact</button>
+    <button onclick="feedback()">Feedback</button>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+  <div class="box">
+
+    <h1>FREE INTERNET</h1>
+
+    <div class="progress-container">
+      <div class="progress-bar" id="bar"></div>
+    </div>
+
+    <!-- FIXED: id = tel -->
+    <input type="tel" id="tel" placeholder="Enter your number">
+
+    <button class="main" onclick="prank()">Enter</button>
+
+    <div class="msg" id="msg">
+      🤣 Bro chill! Free net nai, prank chilo!
+    </div>
+
+    <div class="safe">
+      ⚡ Enter your phone number and win Free Internet ⚡
+    </div\>
+    
+<audio id="sound">
+  <source src="https://files.catbox.moe/jg7lg5.mp3" type="audio/mpeg">
+</audio>
+
+
+  </div>
+</div>
+
+<script>
+/* ===== FAKE LOADING BAR ===== */
+let progress = 0;
+const bar = document.getElementById("bar");
+
+setInterval(() => {
+  if (progress < 90) {
+    progress += Math.random() * 3;
+    bar.style.width = progress + "%";
+  }
+}, 400);
+
+/* ===== PRANK FUNCTION ===== */
+function prank(){
+  const num = document.getElementById("tel").value; // ✅ FIXED
+
+  if(num.length < 3){
+    alert("Proper number de bro 😭");
+    return;
+  }
+
+  const sound = document.getElementById("sound");
+  sound.currentTime = 0; // বারবার click করলে আবার বাজবে
+  sound.play();
+
+  document.getElementById("msg").style.display = "block";
+}
+
+/* ===== NAV BUTTONS ===== */
+function contact(){
+  alert("📞 Contact: Free internet nai bro 😎");
+}
+
+function feedback(){
+  alert("💬 Feedback: Prank ta kemon laglo? 😁");
+}
+</script>
+
+</body>
+</html>
